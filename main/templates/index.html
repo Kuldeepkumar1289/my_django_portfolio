@@ -4,284 +4,369 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kuldeep | Python Django Full-Stack Developer</title>
+    <title>Kuldeep | AI Full-Stack Developer</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
     <style>
+        :root {
+            --primary-glow: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, rgba(14, 165, 233, 0.05) 50%, transparent 70%);
+        }
+        
         body {
-            font-family: 'Space Grotesk', sans-serif;
-            background-color: #030305;
-            color: #e2e8f0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #030712;
+            color: #f3f4f6;
             overflow-x: hidden;
         }
+
         .mono { font-family: 'JetBrains Mono', monospace; }
-        
-        /* Premium Matrix Line Decor */
-        .matrix-line {
-            background: linear-gradient(90deg, rgba(99, 102, 241, 0.2) 0%, rgba(244, 63, 94, 0.2) 50%, transparent 100%);
+
+        /* Sleek Mesh Grid Background */
+        .ai-grid {
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
         }
-        
-        /* Glassmorphism Panel layers */
-        .glass-panel {
-            background: linear-gradient(135deg, rgba(15, 15, 25, 0.7) 0%, rgba(6, 6, 12, 0.9) 100%);
-            border: 1px solid rgba(255, 255, 255, 0.03);
+
+        /* Glass Surface Cards */
+        .glass-card {
+            background: linear-gradient(135deg, rgba(17, 24, 39, 0.7) 0%, rgba(10, 15, 29, 0.85) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
             backdrop-filter: blur(20px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
-        
-        .interactive-card:hover {
-            border-color: rgba(99, 102, 241, 0.3);
-            box-shadow: 0 0 40px rgba(99, 102, 241, 0.08);
-            transform: scale(1.005) translateY(-2px);
+
+        .glass-card:hover {
+            border-color: rgba(99, 102, 241, 0.4);
+            box-shadow: 0 15px 35px -10px rgba(99, 102, 241, 0.2);
         }
-        
-        /* Cyber Matrix Background dots */
-        .cyber-dots {
-            background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
-            background-size: 24px 24px;
+
+        /* Magnetic Mouse Spotlight */
+        #aura-glow {
+            pointer-events: none;
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.12) 0%, rgba(56, 189, 248, 0.06) 40%, transparent 70%);
+            transform: translate(-50%, -50%);
+            z-index: 0;
+            transition: transform 0.08s ease-out;
+        }
+
+        /* Gradient Text Highlights */
+        .gradient-text {
+            background: linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #c084fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* 3D Perspective Card */
+        .tilt-box {
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            transition: transform 0.15s ease-out, border-color 0.3s;
+        }
+
+        /* Smooth Floating Animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: float 5s ease-in-out infinite;
         }
     </style>
 </head>
-<body class="antialiased cyber-dots min-h-screen relative selection:bg-indigo-600 selection:text-white">
+<body class="antialiased ai-grid min-h-screen relative selection:bg-indigo-600 selection:text-white">
 
-    <!-- Ambient Gradient Blur Maps -->
-    <div class="absolute top-[-20%] right-[-10%] w-[600px] h-[600px] bg-indigo-600/5 rounded-full blur-[140px] pointer-events-none"></div>
-    <div class="absolute bottom-[20%] left-[-10%] w-[600px] h-[600px] bg-purple-500/5 rounded-full blur-[140px] pointer-events-none"></div>
+    <!-- Interactive Cursor Follower -->
+    <div id="aura-glow"></div>
 
-    <!-- Django Core Messages System -->
+    <!-- Soft Ambient Lights in Background -->
+    <div class="fixed top-[-10%] right-[-5%] w-[500px] h-[500px] bg-indigo-600/15 rounded-full blur-[140px] pointer-events-none"></div>
+    <div class="fixed bottom-[10%] left-[-10%] w-[550px] h-[550px] bg-cyan-600/10 rounded-full blur-[150px] pointer-events-none"></div>
+
+    <!-- Flash Messages (Django) -->
     {% if messages %}
-    <div class="fixed top-8 right-8 z-50 max-w-sm w-full">
+    <div class="fixed top-6 right-6 z-50 max-w-sm w-full">
         {% for message in messages %}
-        <div class="glass-panel border-indigo-500/30 p-4 rounded-xl text-indigo-400 text-xs font-mono shadow-2xl flex justify-between items-center animate-bounce">
-            <span>⚡ [Message]: {{ message }}</span>
-            <button onclick="this.parentElement.remove()" class="text-neutral-500 hover:text-white ml-4">&times;</button>
+        <div class="glass-card border-indigo-500/50 p-4 rounded-2xl text-indigo-300 text-sm font-medium shadow-2xl flex justify-between items-center animate-bounce">
+            <span>✨ {{ message }}</span>
+            <button onclick="this.parentElement.remove()" class="text-neutral-400 hover:text-white ml-3 text-lg leading-none">&times;</button>
         </div>
         {% endfor %}
     </div>
     {% endif %}
 
-    <!-- SYSTEM SHELL CONTAINER -->
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 py-6 relative z-10">
-        
-        <!-- ================= NAVIGATION TERMINAL ================= -->
-        <header class="w-full flex justify-between items-center border-b border-neutral-900 pb-6 mb-16 font-mono text-xs">
-            <div class="flex items-center gap-4">
-                <a href="#" class="font-extrabold tracking-widest text-white text-sm bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">KULDEEP</a>
-                <span class="text-neutral-800 hidden lg:inline">//</span>
-                <span class="text-neutral-500 hidden lg:inline">Full-Stack Dev</span>
-            </div>
-            
-            <nav class="hidden md:flex items-center space-x-10 text-neutral-400 font-sans text-sm">
-                <a href="#about" class="hover:text-indigo-400 transition-colors">About Me</a>
-                <a href="#skills" class="hover:text-indigo-400 transition-colors">Core Tech Stack</a>
-                <a href="#projects" class="hover:text-indigo-400 transition-colors">Featured Projects</a>
-                <a href="#connect" class="hover:text-indigo-400 transition-colors">Contact Me</a>
+    <!-- Main Container -->
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 py-6 relative z-10">
+
+        <!-- ================= NAVBAR ================= -->
+        <header class="w-full flex justify-between items-center border-b border-gray-800/80 pb-5 mb-16 backdrop-blur-md sticky top-0 z-40 bg-[#030712]/60">
+            <a href="#" class="flex items-center gap-3 group">
+                <span class="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-600 to-cyan-400 flex items-center justify-center text-white font-black text-sm shadow-md shadow-indigo-500/20 group-hover:scale-105 transition-transform">K</span>
+                <span class="font-bold tracking-tight text-white text-lg group-hover:text-indigo-300 transition-colors">Kuldeep<span class="text-cyan-400">.</span></span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-400">
+                <a href="#about" class="hover:text-cyan-400 transition-colors">About</a>
+                <a href="#skills" class="hover:text-cyan-400 transition-colors">Skills</a>
+                <a href="#projects" class="hover:text-cyan-400 transition-colors">Projects</a>
+                <a href="#contact" class="hover:text-cyan-400 transition-colors">Contact</a>
             </nav>
 
             <div class="flex items-center gap-3">
-                <a href="https://github.com/Kuldeepkumar1289" target="_blank" class="px-4 py-1.5 rounded-xl border border-neutral-800 text-neutral-300 hover:border-indigo-500 hover:text-white transition-all bg-neutral-950/50">GitHub ↗</a>
-                <a href="https://linkedin.com/in/kuldeep-kumar-5529372b0/" target="_blank" class="px-4 py-1.5 rounded-xl bg-indigo-600 border border-indigo-600 text-white hover:bg-indigo-500 transition-all shadow-lg shadow-indigo-600/10">LinkedIn ↗</a>
+                <a href="https://github.com/Kuldeepkumar1289" target="_blank" class="px-4 py-2 rounded-xl text-xs font-semibold border border-gray-800 bg-gray-900/60 text-gray-300 hover:border-gray-700 hover:text-white transition-all">GitHub ↗</a>
+                <a href="https://linkedin.com/in/kuldeep-kumar-552937260" target="_blank" class="px-4 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-indigo-600 to-cyan-500 text-white hover:opacity-90 transition-all shadow-md shadow-indigo-500/20 active:scale-95">LinkedIn ↗</a>
             </div>
         </header>
 
-        <!-- ================= INTERFACE HERO HULL ================= -->
-        <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-32 items-stretch">
+        <!-- ================= HERO SECTION ================= -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-28 items-center">
             
-            <!-- Left Frame: Text Aggregator Console -->
-            <div class="lg:col-span-8 glass-panel rounded-3xl p-8 sm:p-12 flex flex-col justify-between relative overflow-hidden">
-                <div class="matrix-line h-[1px] w-full absolute top-0 left-0"></div>
-                
+            <!-- Left Info Panel -->
+            <div class="lg:col-span-8 glass-card rounded-3xl p-8 sm:p-14 relative overflow-hidden">
                 <div class="space-y-6">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-neutral-900 border border-neutral-800 font-mono text-[10px] text-indigo-400 uppercase tracking-widest">
-                        ⚡ Full-Stack Web Developer
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-xs font-semibold text-cyan-300">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Available for Opportunities
                     </div>
-                    <h1 class="text-5xl sm:text-7xl font-extrabold tracking-tight text-white uppercase leading-none">
-                        Python Django<br>
-                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-500">Full-Stack Engineering</span>
+                    
+                    <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight">
+                        Hi, I'm Kuldeep 👋<br>
+                        <span class="gradient-text">AI Full-Stack Developer</span>
                     </h1>
+
+                    <p class="text-gray-300 text-base sm:text-lg font-normal leading-relaxed max-w-2xl">
+                        I build smart, end-to-end web applications combining powerful <strong class="text-white">Python & Django</strong> backends with modern <strong class="text-cyan-300">Generative AI (Gemini API)</strong> to solve real-world problems.
+                    </p>
                 </div>
 
-                <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-6 border-t border-neutral-900/80 pt-8 text-sm text-neutral-400">
-                    <div class="space-y-2">
-                        <span class="text-indigo-400 font-mono text-[11px] block uppercase tracking-wider">// Development Focus</span>
-                        <p class="leading-relaxed font-light">Building robust, end-to-end web applications using Python and Django framework with optimized database and frontend systems.</p>
-                    </div>
-                    <div class="space-y-2">
-                        <span class="text-indigo-400 font-mono text-[11px] block uppercase tracking-wider">// Project Capabilities</span>
-                        <p class="leading-relaxed font-light">Developing smart text extraction logic, building relational schemas, and deploying seamless production-ready platforms.</p>
-                    </div>
+                <div class="mt-10 flex flex-wrap gap-4 pt-6 border-t border-gray-800/80">
+                    <a href="#projects" class="px-6 py-3 rounded-xl font-semibold text-sm bg-gradient-to-r from-indigo-600 to-cyan-500 text-white shadow-lg shadow-indigo-500/20 hover:scale-105 transition-all">
+                        View Projects ↓
+                    </a>
+                    <a href="#contact" class="px-6 py-3 rounded-xl font-semibold text-sm border border-gray-700 bg-gray-900/50 text-gray-300 hover:border-gray-500 hover:text-white transition-all">
+                        Get In Touch →
+                    </a>
                 </div>
             </div>
 
-            <!-- Right Frame: Visual Asset Canvas -->
-            <div class="lg:col-span-4 glass-panel rounded-3xl p-4 flex flex-col justify-between relative overflow-hidden group">
-                <div class="matrix-line h-[1px] w-full absolute top-0 left-0"></div>
-                <div class="w-full bg-neutral-950 border border-neutral-900 rounded-2xl aspect-[4/5] overflow-hidden flex items-center justify-center p-4 relative shadow-2xl">
-                    <img src="{% static 'mypic[2].png' %}" alt="Kuldeep" class="max-w-[95%] max-h-[95%] object-contain rounded-xl contrast-110 transition-all duration-700 group-hover:scale-103">
-                    <div class="absolute bottom-4 left-4 right-4 p-3 rounded-xl bg-black/90 backdrop-blur border border-neutral-800 font-mono text-[10px] text-neutral-400 flex flex-col gap-1 items-start">
-                        <span class="text-white font-bold">KULDEEP</span>
-                        <span class="text-indigo-400 text-[9px] truncate w-full">Full-Stack Developer</span>
+            <!-- Right Photo Card -->
+            <div class="lg:col-span-4 glass-card rounded-3xl p-5 group relative overflow-hidden flex flex-col items-center">
+                <div class="w-full aspect-[4/5] rounded-2xl overflow-hidden bg-gray-950 border border-gray-800/80 flex items-center justify-center p-3 relative shadow-2xl">
+                    <img src="{% static 'mypic[2].png' %}" alt="Kuldeep" class="max-w-[95%] max-h-[95%] object-contain rounded-xl transition-transform duration-500 group-hover:scale-105">
+                    <div class="absolute bottom-4 left-4 right-4 p-3 rounded-xl bg-gray-950/85 backdrop-blur-md border border-gray-800 text-center">
+                        <p class="text-white font-bold text-sm">Kuldeep Kumar</p>
+                        <p class="text-xs text-cyan-400 font-mono mt-0.5">B.Tech AI & Data Science</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ================= IDENTITY CORE MATRIX ================= -->
-        <section id="about" class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-32 items-center">
-            <div class="lg:col-span-4 space-y-2">
-                <div class="font-mono text-xs text-indigo-400 uppercase tracking-wider">// Profile Summary</div>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-white uppercase tracking-tight">About Me</h2>
+        <!-- ================= ABOUT SECTION ================= -->
+        <section id="about" class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-28 items-center">
+            <div class="lg:col-span-4">
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-400">Background</span>
+                <h2 class="text-3xl font-extrabold text-white mt-1">About Me</h2>
             </div>
-            <div class="lg:col-span-8 glass-panel rounded-2xl p-6 sm:p-8">
-                <p class="text-neutral-400 text-sm sm:text-base leading-relaxed font-light">
-                    I bridge the gap between complex backend architecture and fluid user experiences. As a **Python-Django Full-Stack Developer**, I engineer high-performance application logic, optimize relational databases (MySQL/SQLite), and build highly responsive, modern user interfaces powered by **Tailwind CSS**.
+            <div class="lg:col-span-8 glass-card rounded-2xl p-8">
+                <p class="text-gray-300 text-base leading-relaxed">
+                    I am an ambitious developer pursuing B.Tech in Artificial Intelligence & Data Science. I bridge the gap between heavy backend logic and clean, intuitive user interfaces. I love building practical full-stack projects using <strong class="text-white">Python, Django, PostgreSQL/MySQL</strong>, and enhancing them with <strong class="text-cyan-300">LLM capabilities</strong> and automated workflows.
                 </p>
             </div>
         </section>
 
-        <!-- ================= TECHNICAL INTERACTIVE GRID ================= -->
-        <section id="skills" class="mb-32 space-y-8">
-            <div class="flex justify-between items-baseline">
-                <div class="space-y-2">
-                    <div class="font-mono text-xs text-indigo-400 uppercase tracking-wider">// Technical Skills</div>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white uppercase tracking-tight">Core Tech Stack</h2>
-                </div>
+        <!-- ================= SKILLS SECTION ================= -->
+        <section id="skills" class="mb-28 space-y-8">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-400">What I Use</span>
+                <h2 class="text-3xl font-extrabold text-white mt-1">Skills & Technologies</h2>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- Module 1 -->
-                <div class="glass-panel p-6 rounded-2xl space-y-4 border-l-2 border-l-indigo-500/40">
-                    <div class="font-mono text-xs text-neutral-600">01 // BACKEND</div>
-                    <h3 class="text-lg font-bold text-white uppercase tracking-tight">Core Logic</h3>
-                    <ul class="text-sm text-neutral-400 space-y-2 font-light">
-                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-indigo-400 rounded-full"></span> Python</li>
-                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-indigo-400 rounded-full"></span> Django Framework</li>
-                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-indigo-400 rounded-full"></span> REST APIs</li>
-                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-indigo-400 rounded-full"></span> Core Java</li>
+                <!-- Backend -->
+                <div class="glass-card p-6 rounded-2xl space-y-3 border-t-2 border-indigo-500">
+                    <div class="text-xs font-mono text-indigo-400 font-semibold">BACKEND</div>
+                    <h3 class="text-lg font-bold text-white">Server & Logic</h3>
+                    <ul class="text-sm text-gray-300 space-y-2">
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span> Python 3.12+</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span> Django Framework</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span> REST APIs</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span> Core Java</li>
                     </ul>
                 </div>
-                <!-- Module 2 -->
-                <div class="glass-panel p-6 rounded-2xl space-y-4 border-l-2 border-l-purple-500/40">
-                    <div class="font-mono text-xs text-neutral-600">02 // FRONTEND</div>
-                    <h3 class="text-lg font-bold text-white uppercase tracking-tight">UI layers</h3>
-                    <ul class="text-sm text-neutral-400 space-y-2 font-light">
-                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-purple-400 rounded-full"></span> HTML5 / CSS3</li>
-                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-purple-400 rounded-full"></span> Tailwind CSS</li>
-                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-purple-400 rounded-full"></span> JavaScript (ES6+)</li>
-                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-purple-400 rounded-full"></span> Responsive Design</li>
+
+                <!-- AI & NLP -->
+                <div class="glass-card p-6 rounded-2xl space-y-3 border-t-2 border-cyan-400">
+                    <div class="text-xs font-mono text-cyan-400 font-semibold">AI & INTELLIGENCE</div>
+                    <h3 class="text-lg font-bold text-white">Smart Integration</h3>
+                    <ul class="text-sm text-gray-300 space-y-2">
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span> Google Gemini API</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span> Semantic Matching</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span> spaCy NLP Library</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span> PyMuPDF (PDF Parser)</li>
                     </ul>
                 </div>
-                <!-- Module 3 -->
-                <div class="glass-panel p-6 rounded-2xl space-y-4 border-l-2 border-l-pink-500/40">
-                    <div class="font-mono text-xs text-neutral-600">03 // STORAGE</div>
-                    <h3 class="text-lg font-bold text-white uppercase tracking-tight">Databases</h3>
-                    <ul class="text-sm text-neutral-400 space-y-2 font-light">
-                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-pink-400 rounded-full"></span> MySQL</li>
-                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-pink-400 rounded-full"></span> SQLite Engine</li>
-                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-pink-400 rounded-full"></span> Database Schemas</li>
-                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-pink-400 rounded-full"></span> Query Writing</li>
+
+                <!-- Frontend -->
+                <div class="glass-card p-6 rounded-2xl space-y-3 border-t-2 border-purple-500">
+                    <div class="text-xs font-mono text-purple-400 font-semibold">FRONTEND</div>
+                    <h3 class="text-lg font-bold text-white">User Interface</h3>
+                    <ul class="text-sm text-gray-300 space-y-2">
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span> HTML5 / CSS3</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span> Tailwind CSS</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span> JavaScript (ES6+)</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span> Responsive Layouts</li>
                     </ul>
                 </div>
-                <!-- Module 4 -->
-                <div class="glass-panel p-6 rounded-2xl space-y-4 border-l-2 border-l-emerald-500/40">
-                    <div class="font-mono text-xs text-neutral-600">04 // DEVOPS</div>
-                    <h3 class="text-lg font-bold text-white uppercase tracking-tight">Tools & Hosting</h3>
-                    <ul class="text-sm text-neutral-400 space-y-2 font-light">
-                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-emerald-400 rounded-full"></span> Git / Version Control</li>
-                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-emerald-400 rounded-full"></span> Render Deploy</li>
-                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-emerald-400 rounded-full"></span> Gunicorn Server</li>
-                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-emerald-400 rounded-full"></span> WhiteNoise Caching</li>
+
+                <!-- Databases & Cloud -->
+                <div class="glass-card p-6 rounded-2xl space-y-3 border-t-2 border-emerald-400">
+                    <div class="text-xs font-mono text-emerald-400 font-semibold">DATABASE & DEPLOY</div>
+                    <h3 class="text-lg font-bold text-white">Data & Cloud</h3>
+                    <ul class="text-sm text-gray-300 space-y-2">
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> PostgreSQL & MySQL</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Render Cloud Deploy</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Gunicorn & WhiteNoise</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Git & GitHub</li>
                     </ul>
                 </div>
             </div>
         </section>
 
-        <!-- ================= PRODUCTION FACTORY (PROJECTS) ================= -->
-        <section id="projects" class="mb-32 space-y-8">
-            <div class="flex justify-between items-baseline">
-                <div class="space-y-2">
-                    <div class="font-mono text-xs text-indigo-400 uppercase tracking-wider">// Projects & Work</div>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white uppercase tracking-tight">Featured Projects</h2>
+        <!-- ================= PROJECTS SECTION ================= -->
+        <section id="projects" class="mb-28 space-y-8">
+            <div class="flex justify-between items-end">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-indigo-400">Portfolio Work</span>
+                    <h2 class="text-3xl font-extrabold text-white mt-1">Featured Projects</h2>
                 </div>
             </div>
 
-            <!-- Advanced Alternating Project Frame Matrix -->
-            <div class="glass-panel rounded-3xl overflow-hidden interactive-card transition-all duration-500 grid grid-cols-1 lg:grid-cols-12">
-                <!-- Project Visual Layer -->
-                <div class="lg:col-span-6 bg-neutral-950/80 p-6 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-neutral-900 group relative">
-                    <div class="w-full aspect-[16/10] rounded-2xl overflow-hidden border border-neutral-800 bg-black relative shadow-2xl">
-                        <img src="{% static 'login.png' %}" alt="AI Parsing System Matrix" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-101">
-                        <div class="absolute inset-0 bg-neutral-950/20 mix-blend-overlay"></div>
+            <!-- Resume2Job AI Card (With 3D Hover & Clear Explanation) -->
+            <div id="project-card" class="glass-card tilt-box rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 border border-gray-800 hover:border-indigo-500/50">
+                <!-- Visual Preview -->
+                <div class="lg:col-span-6 bg-gray-950/60 p-6 flex items-center justify-center border-b lg:border-b-0 lg:border-r border-gray-800/80 group">
+                    <div class="w-full aspect-[16/10] rounded-2xl overflow-hidden border border-gray-800 bg-black relative shadow-2xl">
+                        <img src="{% static 'login.png' %}" alt="Resume2Job AI Portal" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105">
                     </div>
                 </div>
 
-                <!-- Project Specification Details -->
-                <div class="lg:col-span-6 p-8 sm:p-10 flex flex-col justify-between space-y-8">
+                <!-- Project Content -->
+                <div class="lg:col-span-6 p-8 sm:p-10 flex flex-col justify-between space-y-6">
                     <div class="space-y-4">
-                        <div class="flex justify-between items-start gap-4">
-                            <div>
-                                <h3 class="text-2xl font-black text-white uppercase tracking-tight">AI Resume Analyzer Engine</h3>
-                                <p class="font-mono text-[11px] text-emerald-400 mt-1 uppercase tracking-wider">● Deployment: Live & Active</p>
-                            </div>
-                            <a href="https://ai-resume-analyzer-5kr9.onrender.com/login/" target="_blank" class="font-mono text-xs px-4 py-2 bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 rounded-xl text-indigo-400 transition-all">Live Demo ↗</a>
+                        <div class="flex items-center justify-between">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Live & Deployed
+                            </span>
+                            <span class="text-xs font-mono text-gray-500">v2.0 Upgrade</span>
                         </div>
-                        <p class="text-neutral-400 text-sm leading-relaxed font-light">
-                            A dynamic full-stack web application built using Python and the Django framework to extract and evaluate structural text fields from candidate resumes. Built custom scoring models to match resume details with targeted job metrics, pinpoint missing capabilities, and automatically render dynamic career roadmaps.
+
+                        <h3 class="text-2xl sm:text-3xl font-bold text-white">Resume2Job AI</h3>
+                        
+                        <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                            A complete AI-powered hiring platform that connects job seekers and recruiters. Candidates can scan their resumes for ATS compliance and get tailored skill gap recommendations, while recruiters can post openings and automatically screen resumes using Google Gemini semantic matching.
                         </p>
                     </div>
 
-                    <!-- Meta Tags Module -->
-                    <div class="pt-4 border-t border-neutral-900/80 font-mono text-[10px] text-neutral-500 flex flex-wrap gap-2">
-                        <span class="px-3 py-1 bg-neutral-950 rounded-full border border-neutral-800/80 text-neutral-400">Python 3</span>
-                        <span class="px-3 py-1 bg-neutral-950 rounded-full border border-neutral-800/80 text-neutral-400">Django Full-Stack</span>
-                        <span class="px-3 py-1 bg-neutral-950 rounded-full border border-neutral-800/80 text-neutral-400">NLP Logic Workflow</span>
-                        <span class="px-3 py-1 bg-neutral-950 rounded-full border border-neutral-800/80 text-neutral-400">Tailwind CSS</span>
+                    <!-- Tech Stack Pills -->
+                    <div class="pt-4 border-t border-gray-800 flex flex-wrap gap-2 text-xs font-mono">
+                        <span class="px-3 py-1 bg-gray-900 border border-gray-800 rounded-lg text-indigo-300">Python (Django)</span>
+                        <span class="px-3 py-1 bg-gray-900 border border-gray-800 rounded-lg text-cyan-300">Google Gemini API</span>
+                        <span class="px-3 py-1 bg-gray-900 border border-gray-800 rounded-lg text-gray-300">spaCy & PyMuPDF</span>
+                        <span class="px-3 py-1 bg-gray-900 border border-gray-800 rounded-lg text-gray-300">Render Cloud</span>
+                    </div>
+
+                    <!-- Direct Action Buttons -->
+                    <div class="flex items-center gap-4 pt-2">
+                        <a href="https://resume2job-ai-1.onrender.com/login/" target="_blank" class="px-5 py-2.5 rounded-xl font-semibold text-sm bg-gradient-to-r from-indigo-600 to-cyan-500 text-white shadow-lg shadow-indigo-500/20 hover:opacity-90 transition-all flex items-center gap-2">
+                            Live Demo ↗
+                        </a>
+                        <a href="https://github.com/Kuldeepkumar1289/Resume2Job-AI" target="_blank" class="px-5 py-2.5 rounded-xl font-semibold text-sm border border-gray-700 bg-gray-900 text-gray-300 hover:border-gray-500 hover:text-white transition-all flex items-center gap-2">
+                            View Code ↗
+                        </a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ================= AUTOMATED COMPLIANCE FORM (CONTACT) ================= -->
-        <section id="connect" class="max-w-4xl mx-auto mb-24">
-            <div class="glass-panel rounded-3xl p-6 sm:p-10 relative overflow-hidden">
-                <div class="matrix-line h-[1px] w-full absolute top-0 left-0"></div>
-                <div class="text-center mb-10">
-                    <div class="font-mono text-xs text-indigo-400 uppercase tracking-widest">// Message Terminal</div>
-                    <h2 class="text-3xl font-extrabold text-white uppercase mt-2 tracking-tight">Contact Me</h2>
+        <!-- ================= CONTACT SECTION ================= -->
+        <section id="contact" class="max-w-3xl mx-auto mb-28">
+            <div class="glass-card rounded-3xl p-8 sm:p-12 relative overflow-hidden">
+                <div class="text-center mb-8">
+                    <span class="text-xs font-bold uppercase tracking-wider text-cyan-400">Let's Talk</span>
+                    <h2 class="text-3xl font-extrabold text-white mt-1">Send a Message</h2>
+                    <p class="text-gray-400 text-sm mt-2">Have an internship, project opportunity, or question? Drop me a line!</p>
                 </div>
 
-                <form method="POST" action="" class="space-y-6 text-sm">
+                <form method="POST" action="" class="space-y-5 text-sm">
                     {% csrf_token %}
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                        <div class="space-y-2">
-                            <label class="font-mono text-[10px] text-neutral-500 uppercase block tracking-wider">Your Name</label>
-                            <input type="text" name="client_identity" placeholder="Enter your name..." class="w-full bg-neutral-950 border border-neutral-800 focus:border-indigo-500 rounded-xl p-4 text-white focus:outline-none transition-colors" required>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div class="space-y-1.5">
+                            <label class="text-xs font-semibold text-gray-400">Your Name</label>
+                            <input type="text" name="client_identity" placeholder="Kuldeep Kumar" class="w-full bg-gray-950/80 border border-gray-800 focus:border-indigo-500 rounded-xl p-3.5 text-white focus:outline-none transition-all focus:ring-1 focus:ring-indigo-500" required>
                         </div>
-                        <div class="space-y-2">
-                            <label class="font-mono text-[10px] text-neutral-500 uppercase block tracking-wider">Your Email</label>
-                            <input type="email" name="client_mail" placeholder="Enter your email address..." class="w-full bg-neutral-950 border border-neutral-800 focus:border-indigo-500 rounded-xl p-4 text-white focus:outline-none transition-colors" required>
+                        <div class="space-y-1.5">
+                            <label class="text-xs font-semibold text-gray-400">Your Email</label>
+                            <input type="email" name="client_mail" placeholder="kuldeep@example.com" class="w-full bg-gray-950/80 border border-gray-800 focus:border-indigo-500 rounded-xl p-3.5 text-white focus:outline-none transition-all focus:ring-1 focus:ring-indigo-500" required>
                         </div>
                     </div>
-                    <div class="space-y-2">
-                        <label class="font-mono text-[10px] text-neutral-500 uppercase block tracking-wider">Your Message</label>
-                        <textarea name="secure_message" rows="5" placeholder="Type your message here..." class="w-full bg-neutral-950 border border-neutral-800 focus:border-indigo-500 rounded-xl p-4 text-white focus:outline-none transition-colors" required></textarea>
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-semibold text-gray-400">Message</label>
+                        <textarea name="secure_message" rows="4" placeholder="Hi Kuldeep, I would like to talk about..." class="w-full bg-gray-950/80 border border-gray-800 focus:border-indigo-500 rounded-xl p-3.5 text-white focus:outline-none transition-all focus:ring-1 focus:ring-indigo-500" required></textarea>
                     </div>
-                    <div class="text-center pt-2 font-mono text-xs">
-                        <button type="submit" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold tracking-widest uppercase px-10 py-4 rounded-xl transition-all shadow-xl shadow-indigo-600/10 hover:shadow-indigo-600/20 active:scale-98">
-                            Send Message ↗
+                    <div class="text-center pt-2">
+                        <button type="submit" class="w-full sm:w-auto px-10 py-3.5 rounded-xl font-bold text-sm bg-gradient-to-r from-indigo-600 via-purple-600 to-cyan-500 text-white shadow-xl shadow-indigo-500/25 hover:opacity-95 hover:scale-102 transition-all active:scale-95">
+                            Send Message ✉
                         </button>
                     </div>
                 </form>
             </div>
         </section>
 
-        <!-- ================= SYSTEM INFRASTRUCTURE FOOTER ================= -->
-        <footer class="w-full pt-8 border-t border-neutral-900 font-mono text-[10px] text-neutral-600 flex flex-col sm:flex-row justify-between items-center gap-4">
-            <span class="flex items-center gap-4">
-                <span>// Link: <a href="https://github.com/Kuldeepkumar1289" target="_blank" class="hover:underline">GitHub</a></span>
-            </span>
-            <span>Kuldeep Portfolio © 2026</span>
+        <!-- ================= FOOTER ================= -->
+        <footer class="w-full pt-8 border-t border-gray-800/80 text-xs text-gray-500 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-4">
+                <a href="https://github.com/Kuldeepkumar1289" target="_blank" class="hover:text-gray-300 transition-colors">GitHub</a>
+                <span>•</span>
+                <a href="https://linkedin.com/in/kuldeep-kumar-552937260" target="_blank" class="hover:text-gray-300 transition-colors">LinkedIn</a>
+            </div>
+            <span>© 2026 Kuldeep Kumar. Built with Django & Tailwind CSS.</span>
         </footer>
 
     </div>
+
+    <!-- ================= JAVASCRIPT EFFECTS ================= -->
+    <script>
+        // 1. Mouse Tracking Spotlight
+        const auraGlow = document.getElementById('aura-glow');
+        window.addEventListener('mousemove', (e) => {
+            auraGlow.style.left = `${e.clientX}px`;
+            auraGlow.style.top = `${e.clientY}px`;
+        });
+
+        // 2. 3D Card Tilt on Hover
+        const card = document.getElementById('project-card');
+        if (card) {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = ((y - centerY) / centerY) * -4;
+                const rotateY = ((x - centerX) / centerX) * 4;
+
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.01, 1.01, 1.01)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+            });
+        }
+    </script>
 </body>
 </html>
