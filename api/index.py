@@ -10,4 +10,16 @@ os.environ.setdefault("DJANGO_SETTINGS_MODULE", "core.settings")
 
 from django.core.wsgi import get_wsgi_application
 
-app = get_wsgi_application()
+_django_app = get_wsgi_application()
+
+
+def app(environ, start_response):
+    path = environ.get("PATH_INFO", "/")
+    for prefix in ("/api/index", "api/index"):
+        if path == prefix:
+            environ["PATH_INFO"] = "/"
+            break
+        if path.startswith(prefix + "/"):
+            environ["PATH_INFO"] = path[len(prefix) :]
+            break
+    return _django_app(environ, start_response)
