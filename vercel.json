@@ -1,9 +1,5 @@
-
 {
   "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "core/wsgi.py"
-    }
+    { "source": "/(.*)", "destination": "/api/index" }
   ]
 }
