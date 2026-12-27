@@ -14,12 +14,18 @@ _django_app = get_wsgi_application()
 
 
 def app(environ, start_response):
+    script_name = environ.get("SCRIPT_NAME", "")
+    if script_name.rstrip("/") in ("/api/index", "api/index"):
+        environ["SCRIPT_NAME"] = ""
+
     path = environ.get("PATH_INFO", "/")
     for prefix in ("/api/index", "api/index"):
         if path == prefix:
-            environ["PATH_INFO"] = "/"
+            path = "/"
             break
         if path.startswith(prefix + "/"):
-            environ["PATH_INFO"] = path[len(prefix) :]
+            path = path[len(prefix) :]
             break
+
+    environ["PATH_INFO"] = path or "/"
     return _django_app(environ, start_response)
